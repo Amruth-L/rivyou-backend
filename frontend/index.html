@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rivyou Product Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-nav" id="authStatus">
+        <button id="logoutBtn" class="secondary-btn" style="display: none;">Logout</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Rivyou Discovery</h1>
+            <p>Find what you're looking for, ranked intelligently.</p>
+        </header>
+
+        <main>
+            <div id="loginSection">
+                <h2 class="login-heading">Login to Search</h2>
+                <div class="login-form">
+                    <input type="text" id="usernameInput" placeholder="Username" autocomplete="off">
+                    <input type="password" id="passwordInput" placeholder="Password">
+                    <button id="loginBtn">Login</button>
+                </div>
+                <div class="status" id="loginStatusMessage"></div>
+            </div>
+
+            <div id="searchSection" style="display: none;">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search for products, e.g. smartphone, charger..." autocomplete="off">
+                    <button id="searchBtn">Search</button>
+                </div>
+
+                <div class="status" id="statusMessage"></div>
+
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will be dynamically injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <template id="productTemplate">
+        <div class="product-card">
+            <div class="tier-badge"></div>
+            <h3 class="product-name"></h3>
+            <span class="product-category"></span>
+            <p class="product-desc"></p>
+            <div class="product-tags"></div>
+            <div class="relevance-info">
+                <span class="reason"></span>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
